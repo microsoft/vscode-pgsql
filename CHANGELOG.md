@@ -32,7 +32,7 @@ Read more about pre-release versioning behavior for extensions in the
 - [Schema Migrations] Concurrent projects keep their authentication, progress, and logs isolated. Oracle schema selection works for catalog-only logins and uses Oracle's metadata to identify system-maintained schemas.
 - [Schema Migrations] Conversion and deployment handle more Windows file-lock scenarios. Generated deployment output excludes routines withheld by the final compilation check and explains why they were withheld.
 
-## [1.34.1] - YYYY-MM-DD
+## [1.34.1] - 2026-12-01
 
 Stable patch focused on schema migrations.
 
