@@ -32,6 +32,22 @@ Read more about pre-release versioning behavior for extensions in the
 - [Schema Migrations] Concurrent projects keep their authentication, progress, and logs isolated. Oracle schema selection works for catalog-only logins and uses Oracle's metadata to identify system-maintained schemas.
 - [Schema Migrations] Conversion and deployment handle more Windows file-lock scenarios. Generated deployment output excludes routines withheld by the final compilation check and explains why they were withheld.
 
+## [1.34.1] - YYYY-MM-DD
+
+Stable patch focused on schema migrations.
+
+### Fixed
+
+- Running a query in an editor with no connection shows the standard "No connection was found" message instead of a migration-specific warning, and stops if you cancel the connection prompt.
+- [Schema Migrations] Failed conversions show as failed, open no internal reports, and offer results only when they exist. A conversion is reported complete only after its reports, summary, and setup instructions are ready.
+- [Schema Migrations] The migration dashboard keeps progress current after you reopen a project tab, reconnects to running extractions and conversions, and shows dependency resolution, replay, and report generation during finalization. Interrupted Oracle extractions offer **Restart Extraction**.
+- [Schema Migrations] Project tabs and notifications stay with the right project, and closing and reopening a tab reuses it. Concurrent projects keep their authentication and logs isolated.
+- [Schema Migrations] Fix with Copilot shows clearer results, stays available regardless of repair progress, and no longer limits SQL size. Object comparisons prompt for a database when needed, reuse existing drafts, and no longer open extra untitled tabs.
+- [Schema Migrations] Extraction shows a compact, expandable schema list, Conversion Explorer no longer flickers while loading, and open report pages stay current. Oracle schema selection works for catalog-only logins.
+- [Schema Migrations] Conversion keeps model requests within budget, converts oversized objects and large partitioned tables from a reduced form, keeps Oracle procedures as PostgreSQL procedures, and no longer marks objects that fail the final check as Converted.
+- [Schema Migrations] Conversion and deployment handle more Windows file-lock scenarios. Deployment output excludes routines withheld by the final compilation check and explains why.
+- The PostgreSQL Tools Service keeps running when VS Code stops reading its diagnostic output.
+
 ## [1.34.0] - 2026-11-12
 
 Stable release.
