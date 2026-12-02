@@ -1,8 +1,8 @@
-# PostgreSQL for Cursor
+# PostgreSQL for Grok Build
 
-![PostgreSQL for Cursor](img/cursor/intro.png)
+![PostgreSQL for Grok Build](img/cursor/intro.png)
 
-PostgreSQL for Cursor is the essential extension for working with PostgreSQL databases - locally or in the cloud. Connect, query, build, and chat with your databases with ease, including seamless Entra authentication for Azure Database for PostgreSQL. The extension integrates directly with Cursor's built-in AI so you can explore schemas, write queries, and automate database workflows without leaving the editor.
+PostgreSQL for Grok Build (formerly Cursor) is the essential extension for working with PostgreSQL databases - locally or in the cloud. Connect, query, build, and chat with your databases with ease, including seamless Entra authentication for Azure Database for PostgreSQL. The extension integrates directly with Grok Build's built-in AI so you can explore schemas, write queries, and automate database workflows without leaving the editor.
 
 To learn more about the PostgreSQL extension and how it can simplify building
 applications on PostgreSQL, visit our official [MSFT Learn Documentation].
@@ -17,10 +17,10 @@ The extension is supported on the following operating systems:
 
 ## IDE Compatibility
 
-This release is published for and officially supported on Cursor. Other VS Code forks can install and use it as well, although feature availability depends on the APIs provided by each IDE.
+This release is published for and officially supported on Grok Build. Other VS Code forks can install and use it as well, although feature availability depends on the APIs provided by each IDE.
 
-- **MCP server integration:** The IDE must provide an MCP registration API for extensions. Cursor and Visual Studio Code provide this API. IDEs that do not, including Antigravity and Kiro, cannot use the MCP server. Other extension features, such as connections and queries, should continue to work.
-- **code-server:** code-server uses Open VSX as its extension marketplace, so the extension appears with Cursor branding. This is expected. code-server is not officially supported, but the extension should work there.
+- **MCP server integration:** The IDE must provide an MCP registration API for extensions. Grok Build and Visual Studio Code provide this API. IDEs that do not, including Antigravity and Kiro, cannot use the MCP server. Other extension features, such as connections and queries, should continue to work.
+- **code-server:** code-server uses Open VSX as its extension marketplace, so the extension appears with Grok Build branding. This is expected. code-server is not officially supported, but the extension should work there.
 
 ## About This Repository
 
@@ -42,11 +42,11 @@ Easily explore your database objects, including tables, views, functions, and mo
 
 ### Schema Visualization
 
-Visualize your database schemas quickly in Cursor.
+Visualize your database schemas quickly in Grok Build.
 
 ### Query Plan Visualization
 
-Explore PostgreSQL EXPLAIN output in four synchronized views: an interactive node graph showing operator relationships, an icicle chart for identifying hotspots, a sortable table for comparing nodes, and a raw source view with Monaco Editor support. Color-coded severity groups highlight performance bottlenecks, and Cursor AI integration provides AI-assisted analysis and optimization guidance via **Analyze with AI**. Launch the visualizer from the query editor toolbar, the Query Results panel, or the Command Palette.
+Explore PostgreSQL EXPLAIN output in four synchronized views: an interactive node graph showing operator relationships, an icicle chart for identifying hotspots, a sortable table for comparing nodes, and a raw source view with Monaco Editor support. Color-coded severity groups highlight performance bottlenecks, and Grok Build AI integration provides AI-assisted analysis and optimization guidance via **Analyze with AI**. Launch the visualizer from the query editor toolbar, the Query Results panel, or the Command Palette.
 
 ### Object Explorer Search
 
@@ -56,29 +56,29 @@ Search for database objects by name across connections, databases, and schemas �
 
 Run Apache AGE Cypher queries and explore the results as an interactive node-edge graph. The extension automatically detects graph query results and renders them in a visual explorer with per-node callouts, zoom and pan controls, export support, and theme-aware styling.
 
-### Cursor AI integration
+### Grok Build AI integration
 
-Chat with your database using Cursor's built-in AI. Right-click a database in the Object Explorer and select **Connect AI** to start an Agent mode session with that database already in scope — no extra subscription or sign-in is required beyond Cursor itself.
+Chat with your database using Grok Build's built-in AI. Right-click a database in the Object Explorer and select **Connect AI** to start an Agent mode session with that database already in scope — no extra subscription or sign-in is required beyond Grok Build itself.
 
 ### Agent Mode Tools
 
-Supercharge your workflow with Cursor Agent Mode tools, which let the AI run SQL queries, create tables, design schemas, import CSV files, and more.
+Supercharge your workflow with Grok Build Agent Mode tools, which let the AI run SQL queries, create tables, design schemas, import CSV files, and more.
 
 ### MCP server (pgsql-mcp)
 
-The extension automatically registers a Model Context Protocol (MCP) server in Cursor. Once the extension is active and AI features are enabled (`pgsql.copilot.enable` is `true`), Cursor's native chat and Agent mode can discover and call the PostgreSQL tool surface — list connection profiles, connect, inspect schema, run queries, analyze plans, visualize schemas, and more — without any manual MCP setup.
+The extension automatically registers a Model Context Protocol (MCP) server in Grok Build. Once the extension is active and AI features are enabled (`pgsql.copilot.enable` is `true`), Grok Build's native chat and Agent mode can discover and call the PostgreSQL tool surface — list connection profiles, connect, inspect schema, run queries, analyze plans, visualize schemas, and more — without any manual MCP setup.
 
 ### Server Dashboard
 
 Get insights into your PostgreSQL server performance with the Server Dashboard.
 
-### Metrics Intelligence with Cursor AI
+### Metrics Intelligence with Grok Build AI
 
-Get intelligent insights and help with performance and troubleshooting your PostgreSQL database with Cursor AI.
+Get intelligent insights and help with performance and troubleshooting your PostgreSQL database with Grok Build AI.
 
 ### Create an Azure Database for PostgreSQL
 
-Create a new Azure Database for PostgreSQL Flexible Server or Azure HorizonDB cluster directly from Cursor with just a few clicks, without switching to the Azure Portal.
+Create a new Azure Database for PostgreSQL Flexible Server or Azure HorizonDB cluster directly from Grok Build with just a few clicks, without switching to the Azure Portal.
 
 ### Manage Azure Database for PostgreSQL servers
 
@@ -98,7 +98,7 @@ Quickly connect psql to any of your databases, including Azure Database for Post
 
 ## Oracle to Azure Database for PostgreSQL Schema and Application Conversion (Preview)
 
-The PostgreSQL extension now includes an intelligent schema conversion feature that helps you migrate Oracle database schemas to Azure Database for PostgreSQL. This AI-powered tool automatically converts Oracle schema objects—including tables, views, stored procedures, functions, and triggers—into PostgreSQL-compatible equivalents. The conversion process uses Azure OpenAI to understand complex Oracle constructs and transform them following PostgreSQL best practices, while validating all converted objects in a scratch database environment to ensure compatibility before deployment. When automatic conversion isn't possible for complex Oracle-specific features, the tool flags these items as Review Tasks that you can resolve with assistance from Cursor's AI agents.
+The PostgreSQL extension now includes an intelligent schema conversion feature that helps you migrate Oracle database schemas to Azure Database for PostgreSQL. This AI-powered tool automatically converts Oracle schema objects—including tables, views, stored procedures, functions, and triggers—into PostgreSQL-compatible equivalents. The conversion process uses Azure OpenAI to understand complex Oracle constructs and transform them following PostgreSQL best practices, while validating all converted objects in a scratch database environment to ensure compatibility before deployment. When automatic conversion isn't possible for complex Oracle-specific features, the tool flags these items as Review Tasks that you can resolve with assistance from Grok Build's AI agents.
 
 The Application Conversion feature complements schema migration by automatically transforming your Oracle client application code to work with Azure Database for PostgreSQL. Simply import your source application code into the migration workspace and start the automated conversion process, which generates a comprehensive migration report detailing all required changes. The tool provides built-in diff tools to review and compare converted files side-by-side, making it easy to understand and validate the transformations. While you can perform application conversion independently, completing a schema migration first is strongly recommended—this enables the application conversion process to leverage schema context for more accurate and higher-quality code transformation results, ensuring your Oracle-dependent application logic, queries, and data access patterns are properly adapted for PostgreSQL.
 
@@ -123,7 +123,7 @@ this command in the Command Palette:
 
 - `PGSQL: Show Tools Service Logs`.
 
-In rarer cases, the logs may be found in Cursor's logging directory, per
+In rarer cases, the logs may be found in Grok Build's logging directory, per
 session. To open the session log folder, run this command in the Command
 Palette:
 
@@ -143,7 +143,7 @@ attaching them to an issue.
 This extension collects telemetry data, which is used to help understand how to
 improve the product. For example, this usage data helps to debug issues, such as
 slow start-up times, and to prioritize new features. You can disable telemetry
-through Cursor's telemetry settings; because Cursor is built on the VS Code
+through Grok Build's telemetry settings; because Grok Build is built on the VS Code
 platform, the underlying [disable telemetry reporting] guidance applies.
 
 Please see [PRIVACY](PRIVACY) for more information about data collection and use.
