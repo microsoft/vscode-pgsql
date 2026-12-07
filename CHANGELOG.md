@@ -6,6 +6,35 @@ pre-releases and **even** minor version numbers for stable releases.
 Read more about pre-release versioning behavior for extensions in the
 [VS Code documentation](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#prerelease-extensions).
 
+## [1.35.1] - 2026-12-07
+
+### Added
+
+- **Schema Visualizer (Preview)** — Arrange tables by hand, trace relationships across the diagram, fit the diagram to the window, and export it as an image.
+- **Connection Dialog V2** — Browse Azure PostgreSQL Flexible Servers, paste a connection string into a new or saved connection, and configure SSH tunnels and SSL settings.
+- **Azure US Government (Preview)** — Opt in to browse Azure Government PostgreSQL resources and connect with Microsoft Entra authentication.
+- **Accessibility** — Screen readers announce updates in Docker setup, server logs, the results grid, and charts.
+
+### Changed
+
+- The Server Dashboard shows the **Issues** tab for Database Agent by default. It offers a sign-in path when needed and explains when Database Agent is unavailable.
+- If a server requires Kerberos, GSS encryption, or SSPI that the native backend cannot provide, the connection error explains how to switch to PostgreSQL Tools Service and opens the relevant setting.
+- [Schema Migrations] Large Oracle inventories load progressively, and the migration dashboard shows more detail during conversion finalization. Conversion notes explain data-type changes and objects that need manual review.
+- [Schema Migrations] Some Oracle autonomous procedures can use a PostgreSQL `dblink` connection back to the same database to preserve independent commits. The target needs additional setup; unsupported routines are flagged for manual review and excluded from deployment.
+
+### Fixed
+
+- Upgrading no longer starts the extension on PostgreSQL Tools Service just because VS Code still has the old default loaded. An explicit opt-out from the native backend is still honored.
+- Saved database passwords stay separate for SSH connections that use the same local database endpoint. ([#317](https://github.com/microsoft/vscode-pgsql/issues/317))
+- Azure resource browsing and PostgreSQL sign-in can use different tenants. Connection Dialog V2 also preserves **Save password** when browsing and lets you connect by pressing Enter.
+- Query results remain usable after saving or reopening an editor. If fetching more rows fails, the grid no longer treats the failed load as an empty result.
+- On the native backend, queries such as `SELECT FROM pg_class` can return rows without columns. ([#274](https://github.com/microsoft/vscode-pgsql/issues/274))
+- On the native backend, Object Explorer identifies foreign tables and **Script as Create** generates a foreign-table definition. ([#278](https://github.com/microsoft/vscode-pgsql/issues/278))
+- On older Linux hosts that cannot run PostgreSQL Tools Service, native features such as database and schema pickers remain available. The extension explains which features are limited.
+- Restored runtime translations in the packaged extension.
+- [Schema Migrations] Improved conversion and deployment for large Oracle projects. Validation preserves primary and foreign keys and excludes objects that fail the final check. A transient database disconnect during post-compile validation triggers a retry.
+- [Schema Migrations] Reopened project tabs recover current extraction and conversion progress; interrupted extractions can be restarted.
+
 ## [1.35.0] - 2026-11-21
 
 ### Added
