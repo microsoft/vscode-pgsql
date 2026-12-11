@@ -6,6 +6,31 @@ pre-releases and **even** minor version numbers for stable releases.
 Read more about pre-release versioning behavior for extensions in the
 [VS Code documentation](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#prerelease-extensions).
 
+## [1.36.0] - 2026-12-11
+
+This release brings the `1.35.x` pre-release changes to the stable channel. The native PostgreSQL backend is now the default for stable users. To use PostgreSQL Tools Service instead, set `"pgsql.enableNativeBackend": false` in your user settings and reload the window. Schema Visualizer remains in preview.
+
+The following changes are new since `1.35.1`.
+
+### Added
+
+- **Connection Dialog V2** — Browse Microsoft Fabric workspaces and select a PostgreSQL database. Selecting a database fills in the connection details without saving the profile or connecting.
+- [Schema Migrations] Select multiple **Not Converted** objects in the Conversion Object Explorer and mark them as resolved together after fixing them manually. **Resolve** does not execute SQL.
+
+### Changed
+
+- **Schema Visualizer (Preview)** — Table cards have more room for column names and use shorter PostgreSQL type names. Relationship lines fade as their endpoints move off screen.
+- **Database Agent** — The Server Dashboard shows the Database Agent tab when the server is enrolled or eligible for setup, without prompting for sign-in during the background check. Issue details show read-only **Operator recommendations** when available.
+- [Schema Migrations] Large Oracle projects report progress during long discovery steps. Extraction and conversion scale better, and reports for large inventories remain openable.
+
+### Fixed
+
+- Schema Visualizer shows columns visible in the PostgreSQL catalog even when your role cannot read table rows. If a foreign-key relationship cannot be resolved, the rest of the diagram still opens.
+- Database Agent sign-in can recover from an expired Azure session or an older saved connection whose Azure resource uses a different tenant from the database sign-in.
+- [Schema Migrations] Oracle extraction retries transient connection failures. If finalization fails, the dashboard explains where it stopped and lets you restart extraction.
+- [Schema Migrations] Package members with the same name show their parameter signatures when needed to distinguish overloads. **Compare DDL** opens the SQL for the selected member.
+- [Schema Migrations] The final conversion check marks routines as **Not Converted** when it can confirm that they would fail at runtime, such as when they call into a missing schema.
+
 ## [1.35.1] - 2026-12-07
 
 ### Added
