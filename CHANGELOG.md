@@ -6,6 +6,37 @@ pre-releases and **even** minor version numbers for stable releases.
 Read more about pre-release versioning behavior for extensions in the
 [VS Code documentation](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#prerelease-extensions).
 
+## [1.37.0] - 2026-12-18
+
+### Added
+
+- **Schema Visualizer editing (Experimental)** — Opt in with `"pgsql.schemaDesigner.editing": true` to create tables directly on the diagram, edit columns inline or in the docked **Edit table** editor, undo or discard draft changes, and review or export the generated SQL migration script.
+- **Schema Visualizer MCP tools** — MCP clients can open the Schema Visualizer focused on a schema or table (`pgsql_visualize_schema`), inspect and navigate the open diagram, export images, and propose draft schema edits (`pgsql_schema_designer`).
+- **PostgreSQL Language Service (Experimental)** — Opt in with `"pgsql.experimental.languageService": true` (and reload the window) to try the new SQL editor language service, including catalog-aware completions, hover details, navigation, function signature help while typing SQL, and formatting that preserves keyword and unquoted identifier casing.
+- **Query Results v2 (Experimental)** — Opt in with `"pgsql.experimental.queryResultsV2": true` on the native backend to try the new streaming query results view, with configurable byte and row limits (`pgsql.results.maxResultBytes` and `pgsql.results.maxResultRows`).
+- **Connection Dialog V2** — Browse and apply Azure HorizonDB clusters alongside Azure PostgreSQL Flexible Servers, pin frequently used Azure subscriptions and Microsoft Fabric workspaces, fetch or refresh Azure metadata for pasted Flexible Server hostnames, and get a **Browse Fabric** suggestion for Fabric hosts.
+- [Schema Migrations] Select specific schemas and object types after Oracle Discovery to narrow extraction scope and preview required dependencies before creating a migration project.
+- [Schema Migrations] Standalone deployment packages now run directly from live `postgres_ddl` SQL files with resumable Bash and native Windows PowerShell (`setup.ps1`) launchers.
+
+### Changed
+
+- **Schema Visualizer (Preview)** — Enabled by default when opening **Visualize Schema** or **Open in Schema Visualizer (Preview)**, removing the opt-in prompt from the classic visualizer. To return to the classic visualizer, set `"pgsql.schemaDesigner.v2": false`.
+- [Schema Migrations] Pause and Resume (`pgsql.migration.enablePauseResume`) is now enabled by default for Oracle to PostgreSQL migrations, allowing projects to pause and resume safely across extraction, conversion, final verification, report generation, reloads, or stops.
+- **Connection Dialog V2** — **Paste connection string** now opens in a centered modal dialog, with updated Fluent styling and field alignment.
+- **Database Agent** — The investigation completion banner now clearly indicates when coverage was limited rather than showing a standard no-issues success state.
+- [Schema Migrations] Conversion Object Explorer reopens without reloading and scales to million-object conversions, and **Ask** sends the object's full DDL. Oracle selection preview now allows up to 20 minutes for large schemas, and **Refresh** on the conversion summary appears only when reports or setup are stale.
+
+### Fixed
+
+- Native SSH tunnel connections using `sshAuthenticationType: "agent"` now default to the Windows OpenSSH Authentication Agent named pipe, auto-discover PuTTY Pageant (0.75+) on Windows, and honor `~/.ssh/config` `IdentityAgent` settings across platforms. ([#344](https://github.com/microsoft/vscode-pgsql/issues/344))
+- Recoverable idle pool client evictions (such as `idle_session_timeout`) no longer tear down active native connections sharing the same pool.
+- Both Connection Dialogs now default IPv6 localhost (`::1`) to `sslmode=prefer`, and connection-string parsing handles bracketed IPv6 URI hosts.
+- Copying or right-clicking in the Query Results grid with no active selection no longer fails with a request-handler error.
+- In Schema Visualizer (Preview), long tables now keep their full height when zoomed out, and long server names no longer push the toolbar off center.
+- [Schema Migrations] Kept confirmed **Resolve** statuses when a post-accept inventory reload fails, preserved visible selections while bulk **Resolve** is pending, and opened saved drafts for not-converted package members without generated PostgreSQL SQL.
+- [Schema Migrations] Kept extraction status accurate during dependency fetching and after a refused **Resume**, clarified **Fix with Copilot** startup failures when a tool is unavailable, and preserved source comments, `COMMIT`/`ROLLBACK` statements, explanations for unconverted package members, and Oracle foreign-key and cluster-index metadata.
+- [Schema Migrations] Improved Windows long-path (>260 character) and deep-folder handling in `setup.ps1`, prevented Git from altering project line endings, and improved conversion and deployment resilience for large projects (cross-chunk foreign keys, quoted case-sensitive names, `REF` scope ordering, shared routines, server memory/lock retries, stale rebuild fences, and Azure server-address changes).
+
 ## [1.36.0] - 2026-12-11
 
 This release brings the `1.35.x` pre-release changes to the stable channel. The native PostgreSQL backend is now the default for stable users. To use PostgreSQL Tools Service instead, set `"pgsql.enableNativeBackend": false` in your user settings and reload the window. Schema Visualizer remains in preview.
