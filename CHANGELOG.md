@@ -6,12 +6,12 @@ pre-releases and **even** minor version numbers for stable releases.
 Read more about pre-release versioning behavior for extensions in the
 [VS Code documentation](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#prerelease-extensions).
 
-## [1.37.1] - YYYY-MM-DD
+## [1.37.1] - 2026-12-23
 
 ### Added
 
 - **Schema Visualizer editing (Experimental)** — Opt in with `"pgsql.schemaDesigner.editing": true`. **Do not use this experimental feature on production systems.** Draft edits are saved locally for each database and restored when you reopen the visualizer. You can refresh with a draft open and choose which changes to keep if the same field changed in the database.
-- **AI-assisted Schema Visualizer editing (Experimental)** — AI can suggest column and comment changes to existing tables. Suggestions stay in the draft and do not run against the database. <!-- Conditional: keep this entry only if AI-assisted editing ships in 1.37.1. Confirm before finalizing. -->
+- **AI-assisted Schema Visualizer editing (Experimental)** — AI can suggest column and comment changes to existing tables. Suggestions stay in the draft and do not run against the database.
 - **Citus Analyze (Preview)** — Elastic Cluster Management can flag databases whose tables are all local even though multiple nodes can store shards. Set `"pgsql.enableCitusAnalyze": true` to try the read-only distribution check.
 
 ### Changed
