@@ -6,6 +6,31 @@ pre-releases and **even** minor version numbers for stable releases.
 Read more about pre-release versioning behavior for extensions in the
 [VS Code documentation](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#prerelease-extensions).
 
+## [1.37.1] - 2026-12-23
+
+### Added
+
+- **Schema Visualizer editing (Experimental)** — Opt in with `"pgsql.schemaDesigner.editing": true`. **Do not use this experimental feature on production systems.** Draft edits are saved locally for each database and restored when you reopen the visualizer. You can refresh with a draft open and choose which changes to keep if the same field changed in the database.
+- **AI-assisted Schema Visualizer editing (Experimental)** — AI can suggest column and comment changes to existing tables. Suggestions stay in the draft and do not run against the database.
+- **Citus Analyze (Preview)** — Elastic Cluster Management can flag databases whose tables are all local even though multiple nodes can store shards. Set `"pgsql.enableCitusAnalyze": true` to try the read-only distribution check.
+
+### Changed
+
+- **PostgreSQL Language Service (Preview)** — SQL IntelliSense is now on by default. To return to the previous IntelliSense provider, set `"pgsql.experimental.languageService": false` and reload the window. This does not change how queries run.
+- **Query Results v2 (Experimental)** — Results stay available when you switch away from the SQL editor or close it. Renaming or saving a query preserves its results under the new name.
+
+### Fixed
+
+- **Execute** keeps the SQL selection and editor from when you invoked the command. If the selection changes during connection setup, Execute still runs the original selection instead of falling back to the whole file.
+- **Connection Dialog V2** — Editing a saved connection restores its Azure or Fabric Browse selection, and pinned subscriptions and workspaces stay visible while you scroll.
+- **Table definitions** — **Go to Definition** in Language Service Preview and native **Script as Create** load table definitions faster on remote servers by making fewer database round trips.
+- Restored the Elastic Cluster Management button when it should be available on the server dashboard.
+- [Schema Migrations] Oracle extraction no longer stops because a synonym points to a missing object, and can retry work with fewer workers when Oracle runs out of process memory.
+- [Schema Migrations] An in-place PostgreSQL minor upgrade on Azure no longer stops a conversion run.
+- [Schema Migrations] Trailing SQL comments no longer prevent deployment package generation or block foreign-key retries. Deployment also preserves sequence names with spaces or special characters and no longer drops a procedure when a function has the same name and inputs.
+- [Schema Migrations] Standalone Bash deployment packages now validate files and recover interrupted first runs correctly on macOS.
+- [Schema Migrations] The migration dashboard preserves the extracted-object count when extraction finishes without extracting every object.
+
 ## [1.37.0] - 2026-12-18
 
 ### Added
