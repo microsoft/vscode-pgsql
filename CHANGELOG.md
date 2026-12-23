@@ -10,7 +10,8 @@ Read more about pre-release versioning behavior for extensions in the
 
 ### Added
 
-- **Schema Visualizer editing (Experimental)** — Draft edits are saved locally for each database and restored when you reopen the visualizer. You can refresh with a draft open and choose which changes to keep if the same field changed in the database.
+- **Schema Visualizer editing (Experimental)** — Opt in with `"pgsql.schemaDesigner.editing": true`. **Do not use this experimental feature on production systems.** Draft edits are saved locally for each database and restored when you reopen the visualizer. You can refresh with a draft open and choose which changes to keep if the same field changed in the database.
+- **AI-assisted Schema Visualizer editing (Experimental)** — AI can suggest column and comment changes to existing tables. Suggestions stay in the draft and do not run against the database. <!-- Conditional: keep this entry only if AI-assisted editing ships in 1.37.1. Confirm before finalizing. -->
 - **Citus Analyze (Preview)** — Elastic Cluster Management can flag databases whose tables are all local even though multiple nodes can store shards. Set `"pgsql.enableCitusAnalyze": true` to try the read-only distribution check.
 
 ### Changed
@@ -20,6 +21,7 @@ Read more about pre-release versioning behavior for extensions in the
 
 ### Fixed
 
+- **Execute** keeps the SQL selection and editor from when you invoked the command. If the selection changes during connection setup, Execute still runs the original selection instead of falling back to the whole file.
 - **Connection Dialog V2** — Editing a saved connection restores its Azure or Fabric Browse selection, and pinned subscriptions and workspaces stay visible while you scroll.
 - **Table definitions** — **Go to Definition** in Language Service Preview and native **Script as Create** load table definitions faster on remote servers by making fewer database round trips.
 - Restored the Elastic Cluster Management button when it should be available on the server dashboard.
